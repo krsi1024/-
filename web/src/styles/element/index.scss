@@ -1,0 +1,364 @@
+@forward "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    "primary": (
+      "base": #0a802d,
+    ),
+  )
+);
+
+@use "element-plus/theme-chalk/src/index.scss" as *;
+
+.el-tabs {
+  margin-bottom: -1px;
+  .el-tabs__header {
+    margin: 0;
+  }
+
+  .el-tabs__nav {
+    border: none;
+  }
+
+  .el-tabs__item {
+    font-size: 14px;
+    padding: 6px 0;
+    padding-top: 4px;
+    margin: 0 12px;
+    &.is-active {
+      font-weight: 600;
+    }
+  }
+
+  .el-tabs__active-bar {
+    height: 3px;
+    border-radius: 2px;
+  }
+
+  .el-tabs__nav-wrap::after {
+    display: none;
+  }
+}
+.form-inline {
+  .el-input {
+    --el-input-width: 220px;
+  }
+  .el-select {
+    --el-select-width: 220px;
+  }
+}
+.el-form--inline .el-form-item {
+  margin-right: 20px;
+}
+
+.el-button {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+// 1. 筛选栏优化
+.filter-card {
+  background: #fff;
+  padding: 18px 24px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+
+  .el-form-item {
+    margin-bottom: 0;
+    margin-right: 12px;
+  }
+  .divider {
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    background: #e5e7eb;
+    margin: 0 12px;
+    vertical-align: middle;
+  }
+}
+.action-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  .el-button {
+    margin: 0;
+  }
+}
+.el-radio {
+  margin-right: 16px;
+}
+.btn-box {
+  display: flex;
+  align-content: center;
+  gap: 10px;
+  .el-button {
+    margin: 0;
+  }
+}
+
+.shelf-search {
+  height: 36px;
+  .el-input__wrapper {
+    border-radius: 100px;
+  }
+}
+
+.custom-input {
+  .el-input__wrapper,
+  .el-textarea__inner {
+    width: 100%;
+    padding: 4px 12px;
+    background: var(--vt-c-bg-input);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--vt-c-text-sub);
+    transition: 0.2s;
+    resize: none;
+    &:focus {
+      outline: none;
+    }
+  }
+  .el-textarea__inner {
+    height: 80px;
+  }
+}
+.table-card {
+  .custom-table {
+    --el-table-border-color: #ebeef5;
+    --el-table-header-bg-color: #0055ff;
+    --el-table-row-hover-bg-color: rgba(49, 159, 94, 0.04);
+
+    .el-table__inner-wrapper::before {
+      display: none;
+    }
+    td.el-table__cell,
+    th.el-table__cell {
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .el-table__row {
+      height: 80px;
+    }
+    th.el-table__cell {
+      font-size: 13px;
+      color: #606266;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    td.el-table__cell {
+      font-size: 14px;
+      color: #1f2d3d;
+    }
+  }
+}
+
+.book-info-cell {
+  .author {
+    .el-icon {
+      font-size: 14px;
+    }
+  }
+}
+
+.time-col {
+  .cell {
+    color: #909399;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+  }
+}
+
+.action-buttons {
+  .el-button--link {
+    font-weight: 500;
+    padding: 4px 8px;
+  }
+  .el-button--link:not(.el-button--danger) {
+    color: #409eff;
+  }
+  .el-button--link:not(.el-button--danger):hover {
+    opacity: 0.8;
+  }
+}
+.el-input .el-input__count .el-input__count-inner, .el-textarea .el-input__count {
+  background: none;
+}
+
+.reject-reason {
+  text-align: left;
+  .reject-text{
+    color: #f56c6c;
+    font-size: 12px;
+  }
+}
+/* ============================================
+   Admin 通用样式（统一管理后台组件样式）
+   ============================================ */
+
+// --- 1. 页面容器 ---
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+}
+
+// --- 2. 筛选卡片（Filter Card）---
+.filter-card {
+  background: #fff;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--vt-c-border-color, #e4e7ed);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  // 内联表单样式统一
+  :deep(.el-form--inline .el-form-item),
+  :deep(.el-form-item) {
+    margin-bottom: 0;
+    margin-right: 16px;
+  }
+
+  :deep(.el-form-item:last-child) {
+    margin-right: 0;
+  }
+
+  // 分隔线
+  .divider {
+    display: inline-block;
+    width: 1px;
+    height: 16px;
+    background: #e5e7eb;
+    margin: 0 12px;
+    vertical-align: middle;
+  }
+}
+
+// --- 3. 表格卡片（Table Card）---
+.table-card {
+  background: var(--vt-c-bg-white, #fff);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--vt-c-border-color, #e4e7ed);
+  overflow: hidden;
+
+  // 表格样式统一
+  :deep(.el-table) {
+    --el-table-border-color: #ebeef5;
+    --el-table-header-bg-color: #f8f9fb;
+    --el-table-row-hover-bg-color: rgba(64, 158, 255, 0.08);
+
+    .el-table__inner-wrapper::before {
+      display: none;
+    }
+
+    td.el-table__cell,
+    th.el-table__cell {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    th.el-table__cell {
+      font-size: 13px;
+      color: #606266;
+      font-weight: 600;
+    }
+
+    td.el-table__cell {
+      font-size: 14px;
+      color: #1f2d3d;
+    }
+
+    // 行悬停效果
+    .el-table__body tr:hover > td {
+      background-color: #f5f7fa !important;
+    }
+  }
+}
+
+// --- 4. 分页栏（Pagination Bar）---
+.pagination-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+
+  :deep(.el-pagination.is-background .el-pager li.is-active) {
+    background-color: #409eff;
+  }
+}
+
+// --- 5. 操作列（Action Column）---
+.action-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  .el-button {
+    margin: 0;
+  }
+
+  .el-button--link {
+    font-weight: 500;
+    padding: 4px 8px;
+  }
+
+  .el-button--link:not(.el-button--danger) {
+    color: #409eff;
+  }
+
+  .el-button--link:not(.el-button--danger):hover {
+    opacity: 0.8;
+  }
+}
+
+// --- 7. 时间列（Time Column）---
+.time-col {
+  .cell {
+    color: #909399;
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+  }
+}
+
+// --- 8. 页面头部（Page Header）---
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: #303133;
+    }
+  }
+}
+
+// --- 9. 对话框页脚（Dialog Footer）---
+.dialog-footer {
+  text-align: right;
+}
+
+.status-result {
+  .reason-truncate {
+    font-size: 12px;
+    color: #f56c6c;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 140px;
+    margin: 4px auto 0;
+    text-align: left;
+  }
+}

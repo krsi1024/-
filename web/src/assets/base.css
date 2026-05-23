@@ -1,0 +1,108 @@
+/* ============================================
+   核心 CSS 变量集中管理
+   所有变量使用 --vt-c- 前缀，统一在 base.css 中定义
+   ============================================ */
+
+/* 主色调 */
+:root {
+  /* 主色 - 蓝色主题色 */
+  --vt-c-primary: #409eff;
+  /* 主色深色变体 */
+  --vt-c-primary-dark: #337ecc;
+  /* 主色柔和变体（用于背景、边框等） */
+  --vt-c-primary-soft: rgba(64, 158, 255, 0.12);
+  /* 主色线性渐变背景 */
+  --vt-c-linear-bg: linear-gradient(to right, #409eff, #79bbff);
+  
+  /* 文本颜色 */
+  /* 主要文本颜色 - 深色，用于标题、重要内容 */
+  --vt-c-text-main: #1f2d3d;
+  /* 次要文本颜色 - 中等深度，用于描述、辅助信息 */
+  --vt-c-text-sub: #606266;
+  /* 浅色文本 - 用于提示、占位符、次要信息 */
+  --vt-c-text-light: #909399;
+  
+  /* 边框颜色 */
+  /* 浅色边框 - 用于卡片、输入框等 */
+  --vt-c-border-light: #ebeef5;
+  /* 通用边框颜色（与 border-light 相同，保持兼容） */
+  --vt-c-border-color: #ebeef5;
+  
+  /* 背景颜色 */
+  /* 页面背景色 - 浅灰色，用于页面整体背景 */
+  --vt-c-bg-page: #f2f4f6;
+  /* 卡片背景色 - 白色，用于卡片、面板等 */
+  --vt-c-bg-card: #ffffff;
+  /* 白色背景（与 bg-card 相同，保持兼容） */
+  --vt-c-bg-white: #ffffff;
+  /* 输入框背景色 - 浅灰色 */
+  --vt-c-bg-input: #f5f7fa;
+  /* 悬浮背景色 - 用于 hover 状态 */
+  --vt-c-bg-hover: #f9fafb;
+  
+  /* 状态颜色 */
+  /* 危险/错误色 - 红色 */
+  --vt-c-danger: #ff4d4f;
+  /* 警告色 - 橙色 */
+  --vt-c-warning: #fa8c16;
+  /* 成功色 - 绿色 */
+  --vt-c-success: #52c41a;
+
+  /* 应用背景色 */
+  --vt-c-bg-app: #f4f5f7;
+  /* 纸张/卡片背景 */
+  --vt-c-bg-paper: #ffffff;
+  /* 蓝色主题色 */
+  --vt-c-primary-blue: #2563eb;
+  /* 深色文本 */
+  --vt-c-text-dark: #1e293b;
+  /* 灰色文本 */
+  --vt-c-text-gray: #64748b;
+  /* 细微边框 */
+  --vt-c-border-subtle: rgba(0, 0, 0, 0.07);
+  /* 纸张阴影 */
+  --vt-c-shadow-paper: 0 8px 32px -4px rgba(0, 0, 0, 0.08);
+  /* 卡片阴影 */
+  --vt-c-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  /* 容器宽度 */
+  --vt-c-container-width: 1100px;
+}
+
+/* semantic color variables for this project */
+:root {
+  --color-background: var(--vt-c-white);
+  --color-background-soft: var(--vt-c-white-soft);
+  --color-background-mute: var(--vt-c-white-mute);
+
+  --color-border: var(--vt-c-divider-light-2);
+  --color-border-hover: var(--vt-c-divider-light-1);
+
+  --color-heading: var(--vt-c-text-light-1);
+  --color-text: var(--vt-c-text-light-1);
+
+  --section-gap: 160px;
+}
+* { 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: var(--color-text);
+}
+ul {
+  list-style: none;
+}
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb { 
+  background: #b4b4b44b;
+  border-radius: 50px;
+}

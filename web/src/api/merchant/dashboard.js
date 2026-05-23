@@ -1,0 +1,8 @@
+import request from '@/utils/request'
+
+export function getDashboardStats() {
+  return request({
+    url: '/users/merchant/dashboard/stats/',
+    method: 'get'
+  })
+}
